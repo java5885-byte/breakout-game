@@ -107,8 +107,7 @@
       <h1>벽돌<span class="accent">깨기</span></h1>
       <p>손가락을 좌우로 움직여 패들을 조작하고<br>공을 튕겨 모든 벽돌을 깨보세요!</p>
       <div class="legend">
-        <span>🔵 <b>멀티볼</b> · 🟢 <b>패들 확대</b></span>
-        <span>🟡 <b>슬로우</b> · ❤️ <b>추가 생명</b></span>
+        <span>🔵 <b>멀티볼</b> · 🟢 <b>패들 확대</b> · ❤️ <b>추가 생명</b></span>
       </div>
       <button class="play" id="startBtn">시작하기</button>
       <div class="hint">화면을 터치한 채 움직이면 패들이 따라옵니다</div>
@@ -199,7 +198,6 @@
   const POWER = {
     MULTI:  { color:'#6bd5ff', emoji:'B', label:'멀티볼' },
     WIDE:   { color:'#6bffb0', emoji:'W', label:'패들확대' },
-    SLOW:   { color:'#ffe66b', emoji:'S', label:'슬로우' },
     LIFE:   { color:'#ff6b8b', emoji:'+', label:'생명' }
   };
 
@@ -207,7 +205,7 @@
 
   function newBall(x,y,dx,dy){
     const r = Math.max(6, W*0.018);
-    return { x, y, r, dx, dy, speed: 4.6 + level*0.5, stuck:false };
+    return { x, y, r, dx, dy, speed: 9.2 + level*1.0, stuck:false };
   }
 
   function buildLevel(lv) {
@@ -244,7 +242,7 @@
 
   function resetBall() {
     const r = Math.max(6, W*0.018);
-    balls = [{ x: paddle.x + paddle.w/2, y: paddle.y - r - 2, r, dx:0, dy:0, speed: 4.6 + level*0.5, stuck:true }];
+    balls = [{ x: paddle.x + paddle.w/2, y: paddle.y - r - 2, r, dx:0, dy:0, speed: 9.2 + level*1.0, stuck:true }];
   }
 
   function launchBalls() {
@@ -355,8 +353,6 @@
       paddle.w = Math.min(W*0.55, paddle.baseW * 1.6);
       if (paddle.x + paddle.w > W) paddle.x = W - paddle.w;
       paddle.expireAt = performance.now() + 8000;
-    } else if (type === 'SLOW') {
-      for (const b of balls){ b.speed *= 0.7; const m=Math.hypot(b.dx,b.dy)||1; b.dx=b.dx/m*b.speed; b.dy=b.dy/m*b.speed; }
     } else if (type === 'LIFE') {
       lives = Math.min(9, lives+1); updateHUD();
     }
